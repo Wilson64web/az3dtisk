@@ -3,39 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2a2e33">
 <title>az3Dtisk – zakázkový 3D tisk a modelování</title>
 <meta name="description" content="Zakázkový 3D tisk a 3D modelování na míru. PLA, PETG, ASA, tisk až 256 × 256 × 256 mm na Bambu Lab P1S.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<script>if('IntersectionObserver' in window&&matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('anim')</script>
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<script>if('IntersectionObserver' in window&&matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('anim')
+// apply a saved light theme before first paint, so the page never flashes dark first; dark is the default
+try{if(localStorage.getItem('az3d-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <style>
+/* Archivo (SIL Open Font License), self-hosted from Google Fonts v25: variable weight 400–800, width 100–125 % */
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;
+  src:url(fonts/archivo-latin-ext.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;
+  src:url(fonts/archivo-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
-  --paper:#ffffff; --plate:#eef0f2; --rule:#d5d9de;
-  --ink:#22262b; --slate:#56606b; --red:#c9302c; --red-dark:#a92622; --pei:#b98a3e;
+  /* dark is the default; [data-theme=light] on <html> swaps the palette */
+  color-scheme:dark;
+  --paper:#2a2e33; --plate:#212428; --rule:#3c4249;
+  --ink:#eef0f2; --slate:#aab2bb; --red:#da1f1a; --red-dark:#b3140f; --accent:#ff5f54; --pei:#b98a3e;
+  --head-a:#f3f4f6; --head-b:#c3c9d0;
+  --glow:rgba(255,255,255,.09); --ring:rgba(255,255,255,.22); --face:#fff;
+  --lift:0 10px 30px -18px rgba(0,0,0,.8); --hdr-shadow:0 10px 28px -12px rgba(0,0,0,.7); --printer-shadow:.4;
+  /* layout tokens are shared by both themes: only colors may differ between them */
   --max:1180px;
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --paper:#ffffff; --plate:#eef0f2; --rule:#d5d9de;
+  --ink:#22262b; --slate:#56606b; --red-dark:#a3100c; --accent:#c4140f;
+  --head-a:#1d1f22; --head-b:#3a3e43;
+  --glow:transparent; --ring:rgba(0,0,0,.15); --face:#000;
+  --lift:0 10px 24px -20px rgba(0,0,0,.45); --hdr-shadow:0 8px 24px -14px rgba(0,0,0,.35); --printer-shadow:.1;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--paper);color:var(--ink);font:400 19px/1.6 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-p a{color:var(--red-dark);text-underline-offset:3px}
+p a{color:var(--accent);text-underline-offset:3px}
 svg{display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.skip{position:absolute;left:16px;top:-60px;z-index:50;padding:12px 18px;border-radius:8px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.skip{position:absolute;left:16px;top:-60px;z-index:50;padding:12px 18px;border-radius:8px;background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
 main:focus{outline:none}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 
-h1,h2,h3{font-stretch:125%;font-variation-settings:"wdth" 125;line-height:1.08;letter-spacing:-.01em}
-h2{font-size:clamp(2rem,4.4vw,2.9rem);font-weight:800}
-h3{font-size:1.25rem;font-weight:700;line-height:1.25}
-.lead{font-size:1.25rem;color:var(--slate);max-width:56ch}
-.section-head{max-width:62ch;margin-bottom:44px}
-#poptavka .section-head h2::before{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--red);margin-bottom:20px}
-.section-head p{margin-top:14px;font-size:1.2rem;color:var(--slate)}
+h1,h2,h3{font-stretch:125%;font-variation-settings:"wdth" 125;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,95,84,.2)}
+h2{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;padding-bottom:.06em}
+h3{font-size:1.28rem;font-weight:700;line-height:1.25}
+/* every big heading is "printed": visible layer lines, like the side wall of an FDM part */
+h1,h2{color:var(--head-a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1{background-image:repeating-linear-gradient(to bottom,var(--head-a) 0 3px,var(--head-b) 3px 4px)}
+h2{background-image:repeating-linear-gradient(to bottom,var(--head-a) 0 2px,var(--head-b) 2px 3px)}
+@media(forced-colors:active){h1,h2{-webkit-text-fill-color:CanvasText;background:none}}
+.lead{font-size:1.25rem;color:var(--slate);max-width:52ch}
+.section-head{max-width:60ch;margin-bottom:48px}
+.section-head p{margin-top:16px;font-size:1.2rem;color:var(--slate)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 1.4em;border-radius:8px;font:600 1.05rem/1 Archivo,sans-serif;font-variation-settings:"wdth" 110;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:var(--paper);cursor:pointer}
 .btn:hover{background:var(--plate)}
@@ -46,15 +74,29 @@ h3{font-size:1.25rem;font-weight:700;line-height:1.25}
 header{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--rule)}
 header .wrap{display:flex;align-items:center;gap:32px;height:72px}
 .logo{font-weight:800;font-size:1.45rem;text-decoration:none;font-variation-settings:"wdth" 125;letter-spacing:-.02em;white-space:nowrap}
-.logo span{color:var(--red)}
+.logo span{color:var(--accent)}
 nav{margin-left:auto}
 nav ul{display:flex;gap:4px;list-style:none}
 nav a{display:block;padding:10px 14px;border-radius:8px;text-decoration:none;color:var(--slate);font-weight:500;font-size:1.02rem}
 nav a:hover{color:var(--ink);background:var(--plate)}
 nav a[aria-current=true]{color:var(--ink);background:var(--plate);box-shadow:inset 0 -3px 0 var(--red)}
-nav a.nav-cta{margin-left:8px;border:2px solid var(--red);color:var(--red-dark);font-weight:600;padding:8px 16px}
+nav a.nav-cta{margin-left:8px;border:2px solid var(--red);color:var(--accent);font-weight:600;padding:8px 16px}
 nav a.nav-cta:hover,nav a.nav-cta[aria-current=true]{background:var(--red);color:#fff;box-shadow:none}
 #menu-btn{display:none;margin-left:auto;background:none;border:2px solid var(--ink);border-radius:8px;height:44px;padding:0 14px;font:600 1rem Archivo,system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+.theme-btn{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:-20px;border:1px solid var(--rule);border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+.theme-ic{overflow:visible}
+.theme-ic .core,.theme-ic .rays,.theme-ic .cut{transform-origin:12px 12px;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+/* dark theme shows the sun (the switch offers light) */
+.theme-ic .core{transform:scale(.55)}
+.theme-ic .cut{transform:translate(0,0)}
+/* light theme shows the moon: disc grows, rays spin away, the cut slides in */
+:root[data-theme=light] .theme-ic .core{transform:scale(1)}
+:root[data-theme=light] .theme-ic .rays{transform:rotate(90deg) scale(.4);opacity:0}
+:root[data-theme=light] .theme-ic .cut{transform:translate(-13px,6px)}
+@media(prefers-reduced-motion:reduce){.theme-ic .core,.theme-ic .rays,.theme-ic .cut{transition:none}}
+/* theme switch: the script animates the new snapshot with a circular clip, so drop the default cross-fade */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @media(max-width:960px){
   #menu-btn{display:block}
   nav a.nav-cta{margin:8px 0 0;text-align:center}
@@ -67,27 +109,30 @@ nav a.nav-cta:hover,nav a.nav-cta[aria-current=true]{background:var(--red);color
 /* hero */
 .hero{padding:64px 0 88px}
 .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(2.2rem,6.4vw,5rem);font-weight:800;margin-bottom:26px;
-  color:#1d1f22;background:repeating-linear-gradient(to bottom,#1d1f22 0 3px,#33363a 3px 4px);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero .h1-sub{display:block;font-size:.72em;margin-top:.08em}
-@media(forced-colors:active){.hero h1{-webkit-text-fill-color:CanvasText;background:none}}
+.hero h1{font-size:clamp(2.4rem,6.8vw,5.4rem);font-weight:800;margin-bottom:28px}
+.hero .h1-sub{display:block;font-size:.66em;margin-top:.1em}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.printer-wrap{position:relative}
+.printer-wrap{position:relative;isolation:isolate}
+/* soft light behind the printer so its dark body stands out from the dark page */
+.printer-wrap::before{content:"";position:absolute;inset:-4% 0 8%;z-index:-1;background:radial-gradient(closest-side,var(--glow),transparent)}
 #printer{width:100%;max-width:500px;margin:0 auto;height:auto}
 .printer-cap{text-align:center;color:var(--slate);font-size:.95rem;margin-top:10px}
+.anim-toggle{display:block;margin:6px auto 0;padding:8px 12px;min-height:40px;background:none;border:0;border-radius:6px;color:var(--slate);font:500 .92rem Archivo,system-ui,sans-serif;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px;cursor:pointer}
+.anim-toggle:hover{color:var(--ink);text-decoration-color:var(--accent)}
+.anim-toggle[hidden]{display:none}
 @media(max-width:960px){
   .hero-grid{grid-template-columns:1fr}
   #printer{max-width:400px}
 }
 
-section{padding:96px 0}
+section{padding:112px 0}
+@media(max-width:760px){section{padding:72px 0}.hero{padding:40px 0 64px}}
 .gray{background:var(--plate)}
 
 /* uses */
 .uses{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
 .uses li{list-style:none;display:grid;grid-template-columns:48px 1fr;gap:16px;padding:26px 0;border-top:1px solid var(--rule)}
-.uses .ic{width:48px;height:48px;border-radius:10px;background:var(--paper);border:1px solid var(--rule);display:grid;place-items:center;color:var(--red)}
+.uses .ic{width:48px;height:48px;border-radius:10px;background:var(--paper);border:1px solid var(--rule);display:grid;place-items:center;color:var(--accent)}
 .uses p{color:var(--slate);margin-top:4px}
 .for-whom{margin-top:36px;font-size:1.2rem}
 @media(max-width:960px){.uses{grid-template-columns:1fr 1fr}}
@@ -99,7 +144,7 @@ section{padding:96px 0}
 .mat-table thead th{background:var(--plate);font-weight:600;color:var(--slate);font-size:.98rem}
 .mat-table tbody tr:last-child>*{border-bottom:0}
 .mat-name{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.35rem;font-variation-settings:"wdth" 125}
-.spool{width:26px;height:26px;border-radius:50%;border:7px solid var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}
+.spool{width:26px;height:26px;border-radius:50%;border:7px solid var(--c);box-shadow:0 0 0 1px var(--ring);flex:none}
 .mat-table td:has(.lvl){white-space:nowrap}
 .lvl{display:inline-flex;gap:3px;vertical-align:middle;margin-right:8px}
 .lvl i{width:12px;height:12px;border-radius:2px;background:var(--rule)}
@@ -115,17 +160,27 @@ section{padding:96px 0}
 }
 
 /* printer specs */
-.specs{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.specs{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.specs .section-head{margin-bottom:36px}
+.volume{margin:0}
+.volume svg{width:100%;max-width:440px;height:auto;margin:0 auto}
+.volume .face{fill:var(--face)}
+.printer-shadow{opacity:var(--printer-shadow)}
+.volume .edge{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.volume .edge-hidden{fill:none;stroke:var(--slate);stroke-width:1.5;stroke-dasharray:5 5}
+.volume .dim{fill:none;stroke:var(--slate);stroke-width:1.25}
+.volume text{fill:var(--ink);font:600 15px Archivo,system-ui,sans-serif;text-anchor:middle}
+.volume figcaption{text-align:center;color:var(--slate);font-size:.95rem;margin-top:12px}
 .specs dl{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--rule)}
 .specs dt,.specs dd{padding:18px 0;border-bottom:1px solid var(--rule)}
 .specs dt{font-weight:600;padding-right:28px}
 .specs dd{color:var(--slate)}
-@media(max-width:860px){.specs{grid-template-columns:1fr;gap:28px}}
+@media(max-width:860px){.specs{grid-template-columns:1fr;gap:40px}.volume svg{max-width:340px}}
 
 /* steps */
 .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s;position:relative}
 .steps li{counter-increment:s;position:relative;padding-top:76px}
-.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:56px;height:56px;border-radius:50%;background:var(--paper);border:2px solid var(--red);color:var(--red-dark);display:grid;place-items:center;font-weight:800;font-size:1.4rem;z-index:1}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:56px;height:56px;border-radius:50%;background:var(--paper);border:2px solid var(--red);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:1.4rem;z-index:1}
 .steps li::after{content:"";position:absolute;top:28px;left:56px;right:-28px;height:2px;background:var(--rule)}
 .steps li:last-child::after{display:none}
 .steps p{color:var(--slate);margin-top:8px}
@@ -149,7 +204,7 @@ details{border-bottom:1px solid var(--rule)}
 details:first-child{border-top:1px solid var(--rule)}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:600;font-size:1.15rem}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(45deg) translateY(-4px);transition:transform .2s}
+summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg) translateY(-4px);transition:transform .2s}
 details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
 details p{color:var(--slate);padding:0 0 24px;max-width:66ch}
 
@@ -161,34 +216,36 @@ details p{color:var(--slate);padding:0 0 24px;max-width:66ch}
 .opt .btn{margin-top:8px;align-self:flex-start}
 .opt small{color:var(--slate);font-size:.92rem}
 @media(max-width:860px){.options{grid-template-columns:1fr}}
-.form-box{border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff}
+.form-box{border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--paper)}
 .form-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:18px 24px;border-bottom:1px solid var(--rule);background:var(--plate)}
-.form-head a{color:var(--red-dark);font-weight:600;text-underline-offset:3px}
-.form-box iframe{width:100%;height:min(1150px,78vh);min-height:480px;border:0;display:block}
+.form-head a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+.form-box iframe{background:#fff;width:100%;height:min(1150px,78vh);min-height:480px;border:0;display:block}
 
 /* gallery */
-.gallery{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.gallery img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:12px;border:1px solid var(--rule);background:var(--plate)}
-@media(max-width:860px){.gallery{grid-template-columns:1fr 1fr;gap:16px}}
+.gallery{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:36px 20px}
+.gallery figure{margin:0}
+.gallery figcaption{margin-top:12px;font-weight:600;font-size:1.02rem;line-height:1.35}
+.gallery img{display:block;box-shadow:var(--lift);width:100%;height:auto;aspect-ratio:1;border-radius:12px;border:1px solid var(--rule);background:var(--plate)}
+@media(max-width:860px){.gallery{grid-template-columns:1fr 1fr;gap:28px 16px}}
 
 /* footer */
 footer{background:var(--plate);border-top:4px solid var(--red);padding:72px 0 36px}
 .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
-footer h2{font-size:1.1rem;font-weight:700;margin-bottom:14px;font-variation-settings:"wdth" 110}
+footer h2{font-size:1.1rem;font-weight:700;margin-bottom:14px;font-variation-settings:"wdth" 110;background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
 footer ul{list-style:none;display:grid;gap:4px}
 footer ul a{display:inline-block;padding:4px 0}
 footer a{text-decoration-color:var(--rule);text-underline-offset:4px}
-footer a:hover{text-decoration-color:var(--red)}
+footer a:hover{text-decoration-color:var(--accent)}
 .social a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:500}
 .social svg{width:40px;height:40px;padding:8px;border:1px solid var(--rule);border-radius:50%;background:var(--paper);flex:none}
-.social a:hover svg{border-color:var(--red);color:var(--red)}
+.social a:hover svg{border-color:var(--accent);color:var(--accent)}
 .mail{font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:800;font-variation-settings:"wdth" 115;overflow-wrap:anywhere}
 .copy{margin-top:56px;padding-top:24px;border-top:1px solid var(--rule);color:var(--slate);font-size:.95rem}
 @media(max-width:760px){.foot{grid-template-columns:1fr}}
 
 /* motion: only when JS added .anim (motion allowed), so content never stays hidden */
 header{transition:box-shadow .3s}
-header.scrolled{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
+header.scrolled{box-shadow:var(--hdr-shadow)}
 @media(prefers-reduced-motion:no-preference){
   :root{interpolate-size:allow-keywords}
   details::details-content{height:0;overflow:clip;transition:height .25s cubic-bezier(.22,1,.36,1),content-visibility .25s allow-discrete}
@@ -232,7 +289,7 @@ header.scrolled{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top">az<span>3D</span>tisk</a>
+    <a class="logo" href="#top" translate="no">az<span>3D</span>tisk</a>
     <button id="menu-btn" aria-controls="nav" aria-expanded="false">Menu</button>
     <nav id="nav" aria-label="Hlavní menu">
       <ul>
@@ -246,6 +303,14 @@ header.scrolled{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
         <li><a class="nav-cta" href="#poptavka">Poptávka</a></li>
       </ul>
     </nav>
+    <button type="button" id="theme-btn" class="theme-btn" aria-label="Přepnout na světlý režim" title="Přepnout na světlý režim">
+      <!-- one icon that morphs: the disc shrinks into the sun's core with rays, or grows and a sliding cut turns it into the moon -->
+      <svg class="theme-ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <mask id="moon-cut"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="31" cy="1" r="7.5" fill="#000"/></mask>
+        <circle class="core" cx="12" cy="12" r="8" fill="currentColor" mask="url(#moon-cut)"/>
+        <path class="rays" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
   </div>
 </header>
 
@@ -265,7 +330,7 @@ header.scrolled{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
         <title id="printer-title">Tiskárna Bambu Lab P1S tiskne vázu vrstvu po vrstvě</title>
         <defs>
           <pattern id="layers" width="8" height="3" patternUnits="userSpaceOnUse">
-            <rect width="8" height="3" fill="#c9302c"/><rect y="2.2" width="8" height=".8" fill="#9e2420"/>
+            <rect width="8" height="3" fill="#da1f1a"/><rect y="2.2" width="8" height=".8" fill="#a3140f"/>
           </pattern>
           <pattern id="pei" width="4" height="4" patternUnits="userSpaceOnUse">
             <rect width="4" height="4" fill="#b98a3e"/><circle cx="1" cy="1" r=".6" fill="#d2a75a"/><circle cx="3" cy="3" r=".5" fill="#9c7230"/>
@@ -280,9 +345,9 @@ header.scrolled{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
           <clipPath id="printed"><rect id="clip-rect" x="-80" y="0" width="160" height="0"/></clipPath>
         </defs>
         <!-- shadow -->
-        <ellipse cx="210" cy="458" rx="190" ry="8" fill="#000" opacity=".08"/>
+        <ellipse class="printer-shadow" cx="210" cy="458" rx="190" ry="8" fill="#000"/>
         <!-- body -->
-        <rect x="14" y="16" width="392" height="436" rx="16" fill="#2b2f34"/>
+        <rect x="14" y="16" width="392" height="436" rx="16" fill="#2b2f34" stroke="#4d545c" stroke-width="2"/>
         <rect x="14" y="16" width="392" height="14" rx="7" fill="#3a3f45"/>
         <!-- chamber interior -->
         <g clip-path="url(#chamber)">
@@ -329,7 +394,7 @@ header.scrolled{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
         <circle cx="206" cy="411" r="7" fill="#1a1d20" stroke="#3a3f45"/>
         <circle cx="228" cy="411" r="7" fill="#1a1d20" stroke="#3a3f45"/>
       </svg>
-      <p class="printer-cap">Tisknu na uzavřené tiskárně Bambu Lab P1S.</p>
+      <p class="printer-cap">Tisknu na uzavřené tiskárně <span translate="no">Bambu&nbsp;Lab P1S</span>.<button type="button" id="anim-toggle" class="anim-toggle" hidden>Pozastavit animaci</button></p>
     </div>
   </div>
 </section>
@@ -365,14 +430,14 @@ header.scrolled{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
       <p>Pár věcí, které jsem už vytiskl.</p>
     </div>
     <ul class="gallery">
-      <li><img src="img/kocka.webp" width="720" height="720" loading="lazy" alt="Šedá low-poly kočka stočená do klubíčka"></li>
-      <li><img src="img/mikina.webp" width="720" height="720" loading="lazy" alt="Bílá vytištěná mikina s kapucí"></li>
-      <li><img src="img/figurka.webp" width="720" height="720" loading="lazy" alt="Žlutá low-poly figurka"></li>
-      <li><img src="img/zmackavac.webp" width="720" height="720" loading="lazy" alt="Černý vymačkávač s nasazenou tubou"></li>
-      <li><img src="img/vaza.webp" width="720" height="720" loading="lazy" alt="Bílá váza se vzorem šestiúhelníků"></li>
-      <li><img src="img/kocky-srdce.webp" width="720" height="720" loading="lazy" alt="Černá soška dvou koček, jejichž ocasy tvoří srdce"></li>
-      <li><img src="img/pes.webp" width="720" height="720" loading="lazy" alt="Černá soška sedícího psa"></li>
-      <li><img src="img/chobotnice.webp" width="720" height="720" loading="lazy" alt="Bílá chobotnice s pohyblivými chapadly"></li>
+      <li><figure><img src="img/kocka.webp" width="720" height="720" loading="lazy" alt="Šedá low-poly kočka stočená do klubíčka"><figcaption>Low-poly kočka</figcaption></figure></li>
+      <li><figure><img src="img/mikina.webp" width="720" height="720" loading="lazy" alt="Bílá vytištěná mikina s kapucí"><figcaption>Mikina s kapucí</figcaption></figure></li>
+      <li><figure><img src="img/figurka.webp" width="720" height="720" loading="lazy" alt="Žlutá low-poly figurka"><figcaption>Low-poly figurka</figcaption></figure></li>
+      <li><figure><img src="img/zmackavac.webp" width="720" height="720" loading="lazy" alt="Černý vymačkávač s nasazenou tubou"><figcaption>Vymačkávač tub</figcaption></figure></li>
+      <li><figure><img src="img/vaza.webp" width="720" height="720" loading="lazy" alt="Bílá váza se vzorem šestiúhelníků"><figcaption>Váza se šestiúhelníky</figcaption></figure></li>
+      <li><figure><img src="img/kocky-srdce.webp" width="720" height="720" loading="lazy" alt="Černá soška dvou koček, jejichž ocasy tvoří srdce"><figcaption>Kočky se srdcem</figcaption></figure></li>
+      <li><figure><img src="img/pes.webp" width="720" height="720" loading="lazy" alt="Černá soška sedícího psa"><figcaption>Sedící pes</figcaption></figure></li>
+      <li><figure><img src="img/chobotnice.webp" width="720" height="720" loading="lazy" alt="Bílá chobotnice s pohyblivými chapadly"><figcaption>Chobotnice s pohyblivými chapadly</figcaption></figure></li>
     </ul>
   </div>
 </section>
@@ -401,7 +466,7 @@ header.scrolled{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
           <td data-label="Venku na slunci">Krátkodobě</td>
         </tr>
         <tr>
-          <th scope="row"><span class="mat-name"><span class="spool" style="--c:#2b2f34"></span>ASA</span></th>
+          <th scope="row"><span class="mat-name"><span class="spool" style="--c:#121417"></span>ASA</span></th>
           <td data-label="Hodí se na">Díly do interiéru auta a věci, které jsou dlouhodobě venku.</td>
           <td data-label="Pevnost"><span class="lvl" data-v="3"><i></i><i></i><i></i></span>Vysoká</td>
           <td data-label="Odolnost teplu"><span class="lvl" data-v="3"><i></i><i></i><i></i></span>Vysoká</td>
@@ -415,17 +480,40 @@ header.scrolled{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
 
 <section id="tiskarna">
   <div class="wrap specs">
-    <div class="section-head" style="margin:0">
+    <div>
+    <div class="section-head">
       <h2>Tiskárna a rozměry</h2>
       <p>Tisknu na Bambu Lab P1S. Má uzavřenou komoru, takže drží stálou teplotu a zvládne i náročnější materiály, jako je ASA.</p>
     </div>
     <dl>
-      <dt>Největší díl</dt><dd>256 × 256 × 256 mm</dd>
+      <dt>Největší díl</dt><dd>256&nbsp;×&nbsp;256&nbsp;×&nbsp;256&nbsp;mm</dd>
       <dt>Větší díly</dt><dd>Rozdělím je na části a spojím</dd>
       <dt>Barvy</dt><dd>Jedna barva na díl, vyberete si ji</dd>
       <dt>Materiály</dt><dd>PLA, PETG, ASA</dd>
       <dt>Modelování</dt><dd>Podle výkresu, náčrtu nebo fotky s rozměry, i složité tvary</dd>
     </dl>
+    </div>
+    <figure class="volume">
+      <!-- isometric build volume: x=(130,-75) y=(-130,-75) z=(0,-150) from the front-bottom corner (200,330) -->
+      <svg viewBox="20 20 380 350" role="img" aria-labelledby="volume-title">
+        <title id="volume-title">Tiskový prostor 256 × 256 × 256 mm</title>
+        <polygon points="200,330 330,255 200,180 70,255" fill="url(#pei)" opacity=".6"/>
+        <g class="edge-hidden"><path d="M200 180 330 255M200 180 70 255M200 180 200 30"/></g>
+        <polygon class="face" points="200,330 70,255 70,105 200,180" fill-opacity=".05"/>
+        <polygon class="face" points="200,330 330,255 330,105 200,180" fill-opacity=".025"/>
+        <polygon class="face" points="200,180 330,105 200,30 70,105" fill-opacity=".07"/>
+        <g class="edge"><path d="M200 330 330 255 330 105 200 30 70 105 70 255Z M200 330V180 M70 105 200 180 330 105"/></g>
+        <g class="dim">
+          <path d="M200 330 226 345M330 255 356 270M222 342.7 352 267.7"/>
+          <path d="M200 330 174 345M70 255 44 270M178 342.7 48 267.7"/>
+          <path d="M330 255H378M330 105H378M372 255V105"/>
+        </g>
+        <text x="297" y="320" transform="rotate(-30 297 320)">256 mm</text>
+        <text x="103" y="320" transform="rotate(30 103 320)">256 mm</text>
+        <text x="390" y="180" transform="rotate(-90 390 180)">256 mm</text>
+      </svg>
+      <figcaption>Tiskový prostor: tak velký díl vytisknu v jednom kuse.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -464,7 +552,7 @@ header.scrolled{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
     <div class="section-head"><h2>Časté dotazy</h2></div>
     <div class="faq">
       <details><summary>Jaký soubor mám poslat?</summary><p>Nejlépe STL, 3MF nebo STEP. Když model nemáte, stačí výkres, náčrt s rozměry nebo odkaz na model z MakerWorld či Printables.</p></details>
-      <details><summary>Jak velký díl dokážete vytisknout?</summary><p>V jednom kuse až 256 × 256 × 256 mm. Větší díly rozdělím na části a spojím je.</p></details>
+      <details><summary>Jak velký díl dokážete vytisknout?</summary><p>V jednom kuse až 256&nbsp;×&nbsp;256&nbsp;×&nbsp;256&nbsp;mm. Větší díly rozdělím na části a spojím je.</p></details>
       <details><summary>Tisknete i vícebarevně?</summary><p>Ne, každý díl tisknu v jedné barvě. Barvu si ale vyberete.</p></details>
       <details><summary>Je poptávka závazná?</summary><p>Ne. Nejdřív dostanete cenovou nabídku a tisknout začnu až po vašem souhlasu.</p></details>
       <details><summary>Jak dlouho to trvá?</summary><p>Záleží na velikosti a počtu dílů. Hotový díl máte obvykle doma během pár dnů, přesný termín vám řeknu v nabídce.</p></details>
@@ -548,6 +636,32 @@ header.scrolled{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
 </footer>
 
 <script>
+// theme switch: dark by default, choice remembered on this device
+(()=>{
+  const root=document.documentElement,tb=document.getElementById('theme-btn'),meta=document.querySelector('meta[name=theme-color]');
+  function sync(){
+    const light=root.dataset.theme==='light',label=light?'Přepnout na tmavý režim':'Přepnout na světlý režim';
+    tb.setAttribute('aria-label',label);tb.title=label;
+    meta.content=light?'#ffffff':'#2a2e33';
+  }
+  function apply(){
+    const light=root.dataset.theme!=='light';
+    if(light)root.dataset.theme='light';else delete root.dataset.theme;
+    try{localStorage.setItem('az3d-theme',light?'light':'dark')}catch(e){}
+    sync();
+  }
+  // the new theme spreads out as a circle from the switch; instant where unsupported or motion is reduced
+  tb.onclick=()=>{
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return apply();
+    const b=tb.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,
+          r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(apply).ready.then(()=>root.animate(
+      {clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},
+      {duration:480,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'}));
+  };
+  sync();
+})();
+
 // mobile menu
 const btn=document.getElementById('menu-btn'),nav=document.getElementById('nav');
 btn.onclick=()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Zavřít':'Menu'};
@@ -590,17 +704,25 @@ if(document.documentElement.classList.contains('anim')){
     bar.setAttribute('width',48*layer/LAYERS);
   }
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(LAYERS,0);return}
-  let t0=performance.now();
+  let t0=performance.now(), raf=0, pausedAt=0;
   const total=LAYERS*PASS, hold=2500, ease=p=>p<.5?2*p*p:1-2*(1-p)*(1-p);
-  (function tick(now){
+  function tick(now){
     const t=Math.max(0,now-t0)%(total+hold); // first rAF stamp can precede t0
     if(t>=total){draw(LAYERS,0)}
     else{
       const layer=Math.floor(t/PASS), p=ease((t%PASS)/PASS), w=r(layer*LH)-4;
       draw(layer,(layer%2?1:-1)*(w-2*w*p));
     }
-    requestAnimationFrame(tick);
-  })(t0);
+    raf=requestAnimationFrame(tick);
+  }
+  tick(t0);
+  // the loop never ends, so visitors can stop it (WCAG 2.2.2); it resumes where it paused
+  const toggle=document.getElementById('anim-toggle');
+  toggle.hidden=false;
+  toggle.onclick=()=>{
+    if(pausedAt){t0+=performance.now()-pausedAt;pausedAt=0;raf=requestAnimationFrame(tick);toggle.textContent='Pozastavit animaci'}
+    else{cancelAnimationFrame(raf);pausedAt=performance.now();toggle.textContent='Spustit animaci'}
+  };
 })();
 </script>
 </body>
