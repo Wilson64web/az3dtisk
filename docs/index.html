@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2a2e33">
 <title>az3Dtisk – zakázkový 3D tisk a modelování</title>
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Zakázkový 3D tisk a 3D modelování na míru. PLA, PETG, ASA, tisk až 256 × 256 × 256 mm na Bambu Lab P1S.">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,7 +26,7 @@ try{if(localStorage.getItem('az3d-theme')==='light')document.documentElement.dat
   /* dark is the default; [data-theme=light] on <html> swaps the palette */
   color-scheme:dark;
   --paper:#2a2e33; --plate:#212428; --rule:#3c4249;
-  --ink:#eef0f2; --slate:#aab2bb; --red:#da1f1a; --red-dark:#b3140f; --accent:#ff5f54; --pei:#b98a3e;
+  --ink:#eef0f2; --slate:#aab2bb; --red:#da1f1a; --red-dark:#b3140f; --accent:#ff5f54; --logo:#ff2a1f; --pei:#b98a3e;
   --head-a:#f3f4f6; --head-b:#c3c9d0;
   --glow:rgba(255,255,255,.09); --ring:rgba(255,255,255,.22); --face:#fff;
   --lift:0 10px 30px -18px rgba(0,0,0,.8); --hdr-shadow:0 10px 28px -12px rgba(0,0,0,.7); --printer-shadow:.4;
@@ -33,7 +36,7 @@ try{if(localStorage.getItem('az3d-theme')==='light')document.documentElement.dat
 :root[data-theme=light]{
   color-scheme:light;
   --paper:#ffffff; --plate:#eef0f2; --rule:#d5d9de;
-  --ink:#22262b; --slate:#56606b; --red-dark:#a3100c; --accent:#c4140f;
+  --ink:#22262b; --slate:#56606b; --red-dark:#a3100c; --accent:#c4140f; --logo:#e0150e;
   --head-a:#1d1f22; --head-b:#3a3e43;
   --glow:transparent; --ring:rgba(0,0,0,.15); --face:#000;
   --lift:0 10px 24px -20px rgba(0,0,0,.45); --hdr-shadow:0 8px 24px -14px rgba(0,0,0,.35); --printer-shadow:.1;
@@ -73,8 +76,10 @@ h2{background-image:repeating-linear-gradient(to bottom,var(--head-a) 0 2px,var(
 /* header */
 header{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--rule)}
 header .wrap{display:flex;align-items:center;gap:32px;height:72px}
-.logo{font-weight:800;font-size:1.45rem;text-decoration:none;font-variation-settings:"wdth" 125;letter-spacing:-.02em;white-space:nowrap}
-.logo span{color:var(--accent)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.45rem;text-decoration:none;font-variation-settings:"wdth" 125;letter-spacing:-.02em;white-space:nowrap}
+.logo-text span{color:var(--logo)}
+.logo-mark{flex:none;width:34px;height:34px}
+@media(max-width:400px){header .wrap{gap:12px}.logo{gap:8px;font-size:1.2rem}.logo-mark{width:30px;height:30px}header #menu-btn{padding:0 12px}header .theme-btn{margin-left:0}}
 nav{margin-left:auto}
 nav ul{display:flex;gap:4px;list-style:none}
 nav a{display:block;padding:10px 14px;border-radius:8px;text-decoration:none;color:var(--slate);font-weight:500;font-size:1.02rem}
@@ -102,7 +107,7 @@ nav a.nav-cta:hover,nav a.nav-cta[aria-current=true]{background:var(--red);color
 ::view-transition{pointer-events:none}
 /* during a switch every colour changes at once; only the icon keeps its own morph */
 .switching :not(.core,.rays,.cut){transition:none!important}
-@media(max-width:960px){
+@media(max-width:1040px){
   #menu-btn{display:block}
   nav a.nav-cta{margin:8px 0 0;text-align:center}
   nav{position:absolute;top:72px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--rule);display:none;margin:0}
@@ -139,7 +144,14 @@ section{padding:112px 0}
 .uses li{list-style:none;display:grid;grid-template-columns:48px 1fr;gap:16px;padding:26px 0;border-top:1px solid var(--rule)}
 .uses .ic{width:48px;height:48px;border-radius:10px;background:var(--paper);border:1px solid var(--rule);display:grid;place-items:center;color:var(--accent)}
 .uses p{color:var(--slate);margin-top:4px}
-.for-whom{margin-top:36px;font-size:1.2rem}
+.for-whom{margin-top:36px;display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:16px 20px;padding:22px 24px;background:var(--paper);border:2px solid var(--red);border-radius:12px;box-shadow:var(--lift)}
+.for-whom .ic{width:48px;height:48px;border-radius:10px;border:1px solid var(--rule);display:grid;place-items:center;color:var(--accent)}
+.for-whom p{font-size:1.2rem;color:var(--slate)}
+.for-whom strong{display:block;color:var(--ink);font-weight:700}
+.for-whom .links{display:flex;flex-wrap:wrap;gap:10px}
+.for-whom .btn{min-height:46px;padding:0 1.1em}
+.for-whom .btn svg{color:var(--accent)}
+@media(max-width:760px){.for-whom{grid-template-columns:48px 1fr}.for-whom .links{grid-column:1/-1}.for-whom .btn{flex:1}}
 @media(max-width:960px){.uses{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.uses{grid-template-columns:1fr}}
 
@@ -295,7 +307,7 @@ header.scrolled{box-shadow:var(--hdr-shadow)}
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top" translate="no">az<span>3D</span>tisk</a>
+    <a class="logo" href="#top" translate="no"><img class="logo-mark" src="favicon.svg" alt="" width="34" height="34"><span class="logo-text">az<span>3D</span>tisk</span></a>
     <button id="menu-btn" aria-controls="nav" aria-expanded="false">Menu</button>
     <nav id="nav" aria-label="Hlavní menu">
       <ul>
@@ -425,7 +437,14 @@ header.scrolled{box-shadow:var(--hdr-shadow)}
       <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
         <div><h3>Malé série</h3><p>Desítky stejných kusů bez forem a nástrojů.</p></div></li>
     </ul>
-    <p class="for-whom">Tisknu pro firmy, studenty i kutily. Inspiraci najdete na <a href="https://makerworld.com/cs" target="_blank" rel="noopener">MakerWorld<span class="sr-only"> (otevře se v novém okně)</span></a> a <a href="https://www.printables.com/" target="_blank" rel="noopener">Printables<span class="sr-only"> (otevře se v novém okně)</span></a>.</p>
+    <div class="for-whom">
+      <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span>
+      <p>Tisknu pro firmy, studenty i kutily. <strong>Inspiraci najdete na MakerWorld a&nbsp;Printables.</strong></p>
+      <div class="links">
+        <a class="btn" href="https://makerworld.com/cs" target="_blank" rel="noopener" translate="no">MakerWorld<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (otevře se v novém okně)</span></a>
+        <a class="btn" href="https://www.printables.com/" target="_blank" rel="noopener" translate="no">Printables<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (otevře se v novém okně)</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
