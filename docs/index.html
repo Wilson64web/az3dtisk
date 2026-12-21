@@ -110,7 +110,7 @@ nav a.nav-cta:hover,nav a.nav-cta[aria-current=true]{background:var(--red);color
 @media(max-width:1040px){
   #menu-btn{display:block}
   nav a.nav-cta{margin:8px 0 0;text-align:center}
-  nav{position:absolute;top:72px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--rule);display:none;margin:0}
+  nav{position:absolute;top:72px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--rule);display:none;margin:0;max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain}
   nav.open{display:block}
   nav ul{flex-direction:column;padding:8px 20px 16px}
   nav a{padding:14px 12px;font-size:1.1rem}
@@ -245,6 +245,23 @@ details p{color:var(--slate);padding:0 0 24px;max-width:66ch}
 .gallery figcaption{margin-top:12px;font-weight:600;font-size:1.02rem;line-height:1.35}
 .gallery img{display:block;box-shadow:var(--lift);width:100%;height:auto;aspect-ratio:1;border-radius:12px;border:1px solid var(--rule);background:var(--plate)}
 @media(max-width:860px){.gallery{grid-template-columns:1fr 1fr;gap:28px 16px}}
+/* modelling example: drawing -> CAD model -> print, joined by arrows */
+.flow{margin-top:96px}
+.flow .section-head{margin-bottom:36px}
+.flow h3{font-size:clamp(1.5rem,3vw,1.9rem);font-variation-settings:"wdth" 115}
+.flow-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:56px}
+.flow-steps li{position:relative;container-type:inline-size}
+.flow-steps figure{margin:0}
+.flow-steps img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--rule);box-shadow:var(--lift);background:var(--plate)}
+/* the CAD screenshot is pure white; tone it down to the paper/photo greys next to it */
+.flow-steps img.cad{filter:brightness(.88)}
+.flow-steps figcaption{margin-top:14px;color:var(--slate);line-height:1.45}
+.flow-steps figcaption b{display:block;margin-bottom:2px;color:var(--ink);font-size:1.1rem}
+.flow-steps li:not(:last-child)::after{content:"";position:absolute;top:calc(37.5cqw - 16px);right:-44px;width:32px;height:32px;background:var(--red);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M4 12h15M13 6l6 6-6 6%27/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M4 12h15M13 6l6 6-6 6%27/%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-width:760px){.flow{margin-top:72px}.flow-steps{grid-template-columns:1fr;gap:72px}.flow-steps li:not(:last-child)::after{top:auto;right:auto;bottom:-54px;left:calc(50% - 16px);rotate:90deg}}
+@media(forced-colors:active){.flow-steps li:not(:last-child)::after{background:CanvasText}}
 
 /* footer */
 footer{background:var(--plate);border-top:4px solid var(--red);padding:72px 0 36px}
@@ -257,7 +274,7 @@ footer a:hover{text-decoration-color:var(--accent)}
 .social a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:500}
 .social svg{width:40px;height:40px;padding:8px;border:1px solid var(--rule);border-radius:50%;background:var(--paper);flex:none}
 @media(hover:hover){.social a:hover svg{border-color:var(--accent);color:var(--accent)}}
-.mail{font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:800;font-variation-settings:"wdth" 115;overflow-wrap:anywhere}
+.mail{display:inline-block;padding:8px 0;font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:800;font-variation-settings:"wdth" 115;overflow-wrap:anywhere}
 .copy{margin-top:56px;padding-top:24px;border-top:1px solid var(--rule);color:var(--slate);font-size:.95rem}
 @media(max-width:760px){.foot{grid-template-columns:1fr}}
 
@@ -464,6 +481,17 @@ header.scrolled{box-shadow:var(--hdr-shadow)}
       <li><figure><img src="img/pes.webp" width="720" height="720" loading="lazy" alt="Černá soška sedícího psa"><figcaption>Sedící pes</figcaption></figure></li>
       <li><figure><img src="img/chobotnice.webp" width="720" height="720" loading="lazy" alt="Bílá chobotnice s pohyblivými chapadly"><figcaption>Chobotnice s pohyblivými chapadly</figcaption></figure></li>
     </ul>
+    <div class="flow">
+      <div class="section-head">
+        <h3>Od náčrtu po hotový díl</h3>
+        <p>Násypka na kávovar a držák aditiva. Podle náčrtu jsem oba díly vymodeloval a následně vytiskl.</p>
+      </div>
+      <ol class="flow-steps">
+        <li><figure><img src="img/model-vykres.webp" width="960" height="720" loading="lazy" alt="Ruční náčrt násypky na kávovar a držáku aditiva s rozměry v milimetrech"><figcaption><b>Náčrt</b>Rozměry dílů.</figcaption></figure></li>
+        <li><figure><img class="cad" src="img/model-cad.webp" width="960" height="720" loading="lazy" alt="3D model násypky a hranolového držáku s otvorem pro aditivum"><figcaption><b>3D model</b>Vymodelované díly.</figcaption></figure></li>
+        <li><figure><img src="img/model-vytisk.webp" width="960" height="720" loading="lazy" alt="Vytištěná černá násypka a držák aditiva"><figcaption><b>Výtisk</b>Vytisklé díly připravené k odeslání.</figcaption></figure></li>
+      </ol>
+    </div>
   </div>
 </section>
 
