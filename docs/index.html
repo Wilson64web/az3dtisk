@@ -84,7 +84,7 @@ nav a.nav-cta{margin-left:8px;border:2px solid var(--red);color:var(--accent);fo
 nav a.nav-cta:hover,nav a.nav-cta[aria-current=true]{background:var(--red);color:#fff;box-shadow:none}
 #menu-btn{display:none;margin-left:auto;background:none;border:2px solid var(--ink);border-radius:8px;height:44px;padding:0 14px;font:600 1rem Archivo,system-ui,sans-serif;cursor:pointer;color:var(--ink)}
 .theme-btn{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:-20px;border:1px solid var(--rule);border-radius:50%;background:none;color:var(--ink);cursor:pointer}
-.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+@media(hover:hover){.theme-btn:hover{border-color:var(--accent);color:var(--accent)}}
 .theme-ic{overflow:visible}
 .theme-ic .core,.theme-ic .rays,.theme-ic .cut{transform-origin:12px 12px;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .25s ease}
 /* dark theme shows the sun (the switch offers light) */
@@ -97,6 +97,7 @@ nav a.nav-cta:hover,nav a.nav-cta[aria-current=true]{background:var(--red);color
 @media(prefers-reduced-motion:reduce){.theme-ic .core,.theme-ic .rays,.theme-ic .cut{transition:none}}
 /* theme switch: the script animates the new snapshot with a circular clip, so drop the default cross-fade */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition{pointer-events:none}
 @media(max-width:960px){
   #menu-btn{display:block}
   nav a.nav-cta{margin:8px 0 0;text-align:center}
@@ -176,6 +177,7 @@ section{padding:112px 0}
 .specs dt{font-weight:600;padding-right:28px}
 .specs dd{color:var(--slate)}
 @media(max-width:860px){.specs{grid-template-columns:1fr;gap:40px}.volume svg{max-width:340px}}
+@media(max-width:420px){.specs dl{grid-template-columns:1fr}.specs dt{padding:16px 0 4px;border-bottom:0}.specs dd{padding:0 0 16px}}
 
 /* steps */
 .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s;position:relative}
@@ -238,7 +240,7 @@ footer a{text-decoration-color:var(--rule);text-underline-offset:4px}
 footer a:hover{text-decoration-color:var(--accent)}
 .social a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:500}
 .social svg{width:40px;height:40px;padding:8px;border:1px solid var(--rule);border-radius:50%;background:var(--paper);flex:none}
-.social a:hover svg{border-color:var(--accent);color:var(--accent)}
+@media(hover:hover){.social a:hover svg{border-color:var(--accent);color:var(--accent)}}
 .mail{font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:800;font-variation-settings:"wdth" 115;overflow-wrap:anywhere}
 .copy{margin-top:56px;padding-top:24px;border-top:1px solid var(--rule);color:var(--slate);font-size:.95rem}
 @media(max-width:760px){.foot{grid-template-columns:1fr}}
