@@ -95,12 +95,11 @@ nav a.nav-cta:hover,nav a.nav-cta[aria-current=true]{background:var(--red);color
 :root[data-theme=light] .theme-ic .rays{transform:rotate(90deg) scale(.4);opacity:0}
 :root[data-theme=light] .theme-ic .cut{transform:translate(-13px,6px)}
 @media(prefers-reduced-motion:reduce){.theme-ic .core,.theme-ic .rays,.theme-ic .cut{transition:none}}
-/* theme switch: the script animates the new snapshot with a circular clip, so drop the default cross-fade */
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-::view-transition{pointer-events:none}
-/* touch devices: a plain fade runs on the GPU, the circle clip does not */
-.vt-fade::view-transition-new(root){animation:vt-in .32s cubic-bezier(.4,0,.2,1) both}
+/* theme switch: the new theme fades in over the old one (opacity only, so it runs on the GPU) */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:vt-in .32s cubic-bezier(.4,0,.2,1) both;mix-blend-mode:normal}
 @keyframes vt-in{from{opacity:0}}
+::view-transition{pointer-events:none}
 /* during a switch every colour changes at once; only the icon keeps its own morph */
 .switching :not(.core,.rays,.cut){transition:none!important}
 @media(max-width:960px){
@@ -657,22 +656,15 @@ header.scrolled{box-shadow:var(--hdr-shadow)}
     try{localStorage.setItem('az3d-theme',light?'light':'dark')}catch(e){}
     sync();
   }
-  // the new theme spreads out as a circle from the switch (a fade on touch devices);
-  // instant where unsupported or motion is reduced
+  // the new theme fades in (CSS above); instant where unsupported or motion is reduced
   let switches=0;
   tb.onclick=()=>{
     if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return apply();
-    const touch=matchMedia('(hover: none), (pointer: coarse)').matches,id=++switches,
-          b=tb.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,
-          r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    const id=++switches;
     root.classList.add('switching');
-    if(touch)root.classList.add('vt-fade');
     const vt=document.startViewTransition(apply);
-    // a quick second tap skips this transition: that is expected, not an error
-    vt.ready.then(()=>{if(!touch)root.animate(
-      {clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},
-      {duration:480,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'})}).catch(()=>{});
-    vt.finished.finally(()=>{if(id===switches)root.classList.remove('switching','vt-fade')});
+    vt.ready.catch(()=>{}); // a quick second tap skips this transition: expected, not an error
+    vt.finished.finally(()=>{if(id===switches)root.classList.remove('switching')});
   };
   sync();
 })();
