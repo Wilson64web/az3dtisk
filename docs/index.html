@@ -270,6 +270,19 @@ details p{color:var(--slate);padding:0 0 24px;max-width:66ch}
 .form-out p{color:var(--slate)}
 .form-out small{color:var(--slate);font-size:.95rem}
 .form-out small a{color:var(--accent);text-underline-offset:3px}
+.form-btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px;scroll-margin-top:96px}
+.form-btns [hidden]{display:none}
+.form-win{min-height:44px;padding:0 1em;font-size:.95rem;border-width:1px}
+.form-open svg{transition:transform .25s}
+.form-open[aria-expanded=true] svg{transform:rotate(180deg)}
+/* unfolds by growing its one row; hidden while closed so the keyboard skips it */
+.form-embed{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s cubic-bezier(.22,1,.36,1),visibility .35s}
+.form-embed.open{grid-template-rows:1fr;visibility:visible}
+/* Google's form is always light, so its frame is white in both themes */
+.form-frame{position:relative;overflow:hidden;min-height:0;background:#fff;color:#56606b}
+.form-frame p{position:absolute;top:40px;left:0;right:0;text-align:center}
+.form-frame iframe{position:relative;display:block;width:100%;height:clamp(440px,80vh,860px);height:clamp(440px,80svh,860px);border:0;border-top:1px solid var(--rule);color-scheme:light}
+@media(prefers-reduced-motion:reduce){.form-embed,.form-open svg{transition:none}}
 
 /* gallery */
 .gallery{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:36px 20px}
@@ -673,32 +686,44 @@ header.scrolled{box-shadow:var(--hdr-shadow)}
         <div class="form-head">
           <h3>Poptávka tisku modelu z internetu</h3>
         </div>
-        <!-- all three forms open on their own page: Google shows its header and theme only there -->
+        <!-- the red button unfolds the form below (loaded from Google on first use), the smaller one opens it in a window; without JS only the smaller one shows -->
         <div class="form-out">
-          <p>Formulář se otevře v novém okně. Vyplníte jméno, odkaz na model a barvu tisku.</p>
-          <a class="btn btn-red" href="https://docs.google.com/forms/d/e/1FAIpQLSd18w7PYncDwNXMpIoslWtnomcxt5wstmkolFsjp2YBUaUxVw/viewform" target="_blank" rel="noopener">Vyplnit formulář<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg><span class="sr-only"> (otevře se v novém okně)</span></a>
+          <p>Stačí vyplnit jméno, vložit odkaz na model a vybrat barvu.</p>
+          <div class="form-btns">
+            <button class="btn btn-red form-open" type="button" aria-expanded="false" aria-controls="ramec-odkaz" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Vyplnit formulář</button>
+            <a class="btn form-win" href="https://docs.google.com/forms/d/e/1FAIpQLSd18w7PYncDwNXMpIoslWtnomcxt5wstmkolFsjp2YBUaUxVw/viewform" target="_blank" rel="noopener">Vyplnit v novém okně<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
           <small>Účet Google k vyplnění nepotřebujete.</small>
         </div>
+        <div class="form-embed" id="ramec-odkaz"><div class="form-frame" data-title="Poptávka tisku modelu z internetu"><p>Formulář se načítá…</p></div></div>
       </div>
       <div class="form-panel" role="tabpanel" id="formular-soubor" aria-labelledby="moznost-soubor">
         <div class="form-head">
           <h3>Poptávka tisku vašeho modelu</h3>
         </div>
         <div class="form-out">
-          <p>Formulář se otevře v novém okně. Vyplníte jméno, popis předmětu a nahrajete svůj model.</p>
-          <a class="btn btn-red" href="https://docs.google.com/forms/d/e/1FAIpQLSfJMEyQfdUW08XRkOC6Agr4js41wcxQ-zltnifYtmW-LGr-AA/viewform" target="_blank" rel="noopener">Vyplnit formulář<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg><span class="sr-only"> (otevře se v novém okně)</span></a>
+          <p>Vyplníte jméno, popis předmětu a nahrajete svůj model.</p>
+          <div class="form-btns">
+            <button class="btn btn-red form-open" type="button" aria-expanded="false" aria-controls="ramec-soubor" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Vyplnit formulář</button>
+            <a class="btn form-win" href="https://docs.google.com/forms/d/e/1FAIpQLSfJMEyQfdUW08XRkOC6Agr4js41wcxQ-zltnifYtmW-LGr-AA/viewform" target="_blank" rel="noopener">Vyplnit v novém okně<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
           <small>Nahrání souboru vyžaduje účet Google, bez něj pošlete soubor e-mailem na <a href="mailto:az3dtisk@gmail.com">az3dtisk@gmail.com</a>.</small>
         </div>
+        <div class="form-embed" id="ramec-soubor"><div class="form-frame" data-title="Poptávka tisku vašeho modelu"><p>Formulář se načítá…</p></div></div>
       </div>
       <div class="form-panel" role="tabpanel" id="formular-modelovani" aria-labelledby="moznost-modelovani">
         <div class="form-head">
           <h3>Poptávka 3D modelování</h3>
         </div>
         <div class="form-out">
-          <p>Formulář se otevře v novém okně. Popíšete, co potřebujete vymodelovat, a nahrajete výkres nebo obrázek.</p>
-          <a class="btn btn-red" href="https://docs.google.com/forms/d/e/1FAIpQLScNh73zsPHz8MDE7NCjxl_b9qRid6Wdd5bH8EQANJjJteU6vg/viewform" target="_blank" rel="noopener">Vyplnit formulář<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg><span class="sr-only"> (otevře se v novém okně)</span></a>
+          <p>Popíšete, co potřebujete vymodelovat, a nahrajete výkres nebo obrázek.</p>
+          <div class="form-btns">
+            <button class="btn btn-red form-open" type="button" aria-expanded="false" aria-controls="ramec-modelovani" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Vyplnit formulář</button>
+            <a class="btn form-win" href="https://docs.google.com/forms/d/e/1FAIpQLScNh73zsPHz8MDE7NCjxl_b9qRid6Wdd5bH8EQANJjJteU6vg/viewform" target="_blank" rel="noopener">Vyplnit v novém okně<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
           <small>Nahrání souboru vyžaduje účet Google, bez něj pošlete podklady e-mailem na <a href="mailto:az3dtisk@gmail.com">az3dtisk@gmail.com</a>.</small>
         </div>
+        <div class="form-embed" id="ramec-modelovani"><div class="form-frame" data-title="Poptávka 3D modelování"><p>Formulář se načítá…</p></div></div>
       </div>
     </div>
   </div>
@@ -791,8 +816,27 @@ header.scrolled{box-shadow:var(--hdr-shadow)}
   const fromHash=()=>{const t=tabs.find(t=>location.hash==='#'+t.id||location.hash==='#'+t.getAttribute('aria-controls'));if(t)select(t)};
   select(tabs.find(t=>t.getAttribute('aria-selected')==='true')||tabs[0]);
   fromHash();addEventListener('hashchange',fromHash);
-  // on a computer the form opens in its own window next to the page; phones and blocked popups keep the plain new tab
-  for(const a of document.querySelectorAll('.form-out .btn')){
+  // the red button unfolds the form right below; Google is contacted only on the first opening
+  for(const b of document.querySelectorAll('.form-open')){
+    const wrap=document.getElementById(b.getAttribute('aria-controls')),frame=wrap.firstElementChild,row=b.parentElement;
+    b.hidden=false;
+    b.onclick=()=>{
+      const open=b.getAttribute('aria-expanded')!=='true',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(open&&!frame.querySelector('iframe')){
+        const f=document.createElement('iframe');
+        f.title=frame.dataset.title;f.src=row.querySelector('.form-win').href+'?embedded=true';
+        f.onload=()=>frame.querySelector('p')?.remove();
+        frame.append(f);
+      }
+      b.setAttribute('aria-expanded',open);wrap.classList.toggle('open',open);
+      // once unfolded, bring the form into view if it runs off the screen
+      if(open)setTimeout(()=>{
+        if(wrap.classList.contains('open')&&wrap.getBoundingClientRect().bottom>innerHeight)row.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+      },calm?0:360);
+    };
+  }
+  // on a computer the smaller button opens a window next to the page; phones and blocked popups keep the plain new tab
+  for(const a of document.querySelectorAll('.form-win')){
     a.addEventListener('click',e=>{
       if(!matchMedia('(hover:hover) and (pointer:fine)').matches||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
       const w=Math.min(780,screen.availWidth-40),h=Math.min(940,screen.availHeight-60);
