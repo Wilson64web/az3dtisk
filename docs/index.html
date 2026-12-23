@@ -261,6 +261,7 @@ details p{color:var(--slate);padding:0 0 24px;max-width:66ch}
 @media(hover:hover){.opt:hover{border-color:var(--slate)}.opt[aria-selected=true]:hover{border-color:var(--red)}}
 @media(max-width:860px){.picker{grid-template-columns:1fr;gap:10px}.opt{grid-template-columns:36px 1fr;gap:2px 14px;padding:14px 46px 14px 14px}.opt .ic{width:36px;height:36px;border-radius:8px}.opt .ic svg{width:20px;height:20px}.opt b{font-size:1.05rem}.opt .d{font-size:.92rem}.opt::after{top:16px;right:14px}}
 @media(forced-colors:active){.opt[aria-selected=true]{outline:3px solid Highlight}}
+.section-head p strong{color:var(--ink);font-weight:600}
 .form-box{border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--paper);box-shadow:var(--lift);scroll-margin-top:88px}
 .form-panel+.form-panel{border-top:1px solid var(--rule)}
 .form-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:18px 24px;border-bottom:1px solid var(--rule);background:var(--plate)}
@@ -662,7 +663,7 @@ header.scrolled{box-shadow:var(--hdr-shadow)}
   <div class="wrap">
     <div class="section-head">
       <h2>Poslat poptávku</h2>
-      <p>Vyberte, co máte připravené, a vyplňte odpovídající formulář. Poptávka je nezávazná. Raději píšete? Pošlete e-mail na <a href="mailto:az3dtisk@gmail.com">az3dtisk@gmail.com</a>.</p>
+      <p>Vyberte, co máte připravené, a vyplňte odpovídající formulář. <strong>Poptávka je nezávazná.</strong> Raději píšete? Pošlete e-mail na <a href="mailto:az3dtisk@gmail.com">az3dtisk@gmail.com</a>.</p>
     </div>
     <div class="picker" role="tablist" aria-label="Co máte připravené">
       <button class="opt" type="button" role="tab" id="moznost-odkaz" aria-controls="formular-odkaz" aria-selected="true">
