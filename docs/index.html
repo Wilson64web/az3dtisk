@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="cs">
+<html lang="cs" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2a2e33">
+<meta name="theme-color" content="#ffffff">
 <title>az3Dtisk – zakázkový 3D tisk a modelování</title>
 <link rel="icon" href="favicon.ico" sizes="48x48 96x96">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
@@ -34,8 +34,8 @@
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <script>if('IntersectionObserver' in window&&matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('anim')
-// apply a saved light theme before first paint, so the page never flashes dark first; dark is the default
-try{if(localStorage.getItem('az3d-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+// light is the default (data-theme on <html>); apply a saved dark theme before first paint, so the page never flashes light first
+try{if(localStorage.getItem('az3d-theme')==='dark')delete document.documentElement.dataset.theme}catch(e){}</script>
 <style>
 /* Archivo (SIL Open Font License), self-hosted from Google Fonts v25: variable weight 400–800, width 100–125 % */
 @font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;
@@ -45,7 +45,7 @@ try{if(localStorage.getItem('az3d-theme')==='light')document.documentElement.dat
   src:url(fonts/archivo-latin.woff2) format("woff2");
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
-  /* dark is the default; [data-theme=light] on <html> swaps the palette */
+  /* dark palette; [data-theme=light] on <html>, set by default, swaps it for the light one */
   color-scheme:dark;
   --paper:#2a2e33; --plate:#212428; --rule:#3c4249;
   --ink:#eef0f2; --slate:#aab2bb; --red:#da1f1a; --red-dark:#b3140f; --accent:#ff5f54; --logo:#ff2a1f; --pei:#b98a3e;
@@ -384,7 +384,7 @@ header.scrolled{box-shadow:var(--hdr-shadow)}
         <li><a class="nav-cta" href="#poptavka">Poptávka</a></li>
       </ul>
     </nav>
-    <button type="button" id="theme-btn" class="theme-btn" aria-label="Přepnout na světlý režim" title="Přepnout na světlý režim">
+    <button type="button" id="theme-btn" class="theme-btn" aria-label="Přepnout na tmavý režim" title="Přepnout na tmavý režim">
       <!-- one icon that morphs: the disc shrinks into the sun's core with rays, or grows and a sliding cut turns it into the moon -->
       <svg class="theme-ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
         <mask id="moon-cut"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="31" cy="1" r="7.5" fill="#000"/></mask>
@@ -763,7 +763,7 @@ header.scrolled{box-shadow:var(--hdr-shadow)}
 </footer>
 
 <script>
-// theme switch: dark by default, choice remembered on this device
+// theme switch: light by default, choice remembered on this device
 (()=>{
   const root=document.documentElement,tb=document.getElementById('theme-btn'),meta=document.querySelector('meta[name=theme-color]');
   function sync(){
