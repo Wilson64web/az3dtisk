@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="cs" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Podmínky zakázky a ochrana osobních údajů – az3Dtisk</title>
+<link rel="icon" href="favicon.ico" sizes="48x48 96x96">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Jak vzniká zakázka na 3D tisk, jak je to s vrácením a reklamací a jak zacházím s osobními údaji.">
+<link rel="canonical" href="https://www.az3dtisk.cz/podminky.html">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// light is the default (data-theme on <html>); the choice is shared with the main page
+try{if(localStorage.getItem('az3d-theme')==='dark')delete document.documentElement.dataset.theme}catch(e){}</script>
+<style>
+/* Archivo (SIL Open Font License), self-hosted from Google Fonts v25: variable weight 400–800, width 100–125 % */
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;
+  src:url(fonts/archivo-latin-ext.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;
+  src:url(fonts/archivo-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  /* dark palette; [data-theme=light] on <html>, set by default, swaps it for the light one */
+  color-scheme:dark;
+  --paper:#2a2e33; --plate:#212428; --rule:#3c4249;
+  --ink:#eef0f2; --slate:#aab2bb; --red:#da1f1a; --red-dark:#b3140f; --accent:#ff5f54; --logo:#ff2a1f; --pei:#b98a3e;
+  --head-a:#f3f4f6; --head-b:#c3c9d0;
+  --ring:rgba(255,255,255,.22); --face:#fff;
+  --lift:0 10px 30px -18px rgba(0,0,0,.8); --hdr-shadow:0 10px 28px -12px rgba(0,0,0,.7); --printer-shadow:.4;
+  /* layout tokens are shared by both themes: only colors may differ between them */
+  --max:1180px;
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --paper:#ffffff; --plate:#eef0f2; --rule:#d5d9de;
+  --ink:#22262b; --slate:#56606b; --red-dark:#a3100c; --accent:#c4140f; --logo:#e0150e;
+  --head-a:#1d1f22; --head-b:#3a3e43;
+  --ring:rgba(0,0,0,.15); --face:#000;
+  --lift:0 10px 24px -20px rgba(0,0,0,.45); --hdr-shadow:0 8px 24px -14px rgba(0,0,0,.35); --printer-shadow:.1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font:400 19px/1.6 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:16px;top:-60px;z-index:50;padding:12px 18px;border-radius:8px;background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+header{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;gap:12px;height:72px}
+.back{display:inline-flex;align-items:center;gap:8px;height:44px;margin-left:auto;padding:0 16px;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font-weight:600;font-size:1rem;text-decoration:none;white-space:nowrap}
+@media(hover:hover){.back:hover{background:var(--plate)}}
+.logo{display:inline-flex;align-items:center;gap:10px;color:inherit;font-weight:800;font-size:1.45rem;text-decoration:none;font-variation-settings:"wdth" 125;letter-spacing:-.02em;white-space:nowrap}
+.logo-text span{color:var(--logo)}
+.logo-mark{display:block;flex:none;width:34px;height:34px}
+.theme-btn{flex:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+@media(hover:hover){.theme-btn:hover{border-color:var(--accent);color:var(--accent)}}
+.theme-ic{overflow:visible}
+.theme-ic .core,.theme-ic .rays,.theme-ic .cut{transform-origin:12px 12px;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+/* dark theme shows the sun (the switch offers light) */
+.theme-ic .core{transform:scale(.55)}
+.theme-ic .cut{transform:translate(0,0)}
+/* light theme shows the moon: disc grows, rays spin away, the cut slides in */
+:root[data-theme=light] .theme-ic .core{transform:scale(1)}
+:root[data-theme=light] .theme-ic .rays{transform:rotate(90deg) scale(.4);opacity:0}
+:root[data-theme=light] .theme-ic .cut{transform:translate(-13px,6px)}
+@media(prefers-reduced-motion:reduce){.theme-ic .core,.theme-ic .rays,.theme-ic .cut{transition:none}}
+main{padding:72px 0 112px}
+main:focus{outline:none}
+h1,h2,h3{font-stretch:125%;font-variation-settings:"wdth" 125;letter-spacing:-.01em;text-wrap:balance;color:var(--head-a)}
+h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.08}
+h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;line-height:1.15;margin-top:88px}
+h3{font-size:1.28rem;font-weight:700;line-height:1.25;margin-top:40px}
+p,main ul{max-width:66ch;margin-top:12px}
+.lead{margin-top:24px;font-size:1.2rem;color:var(--slate)}
+main li{margin:6px 0 0 1.1em}
+main li::marker{color:var(--accent)}
+main a,footer a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+.date{margin-top:72px;color:var(--slate);font-size:1rem}
+footer{background:var(--plate);border-top:4px solid var(--red);padding:32px 0}
+footer p{margin:0;color:var(--slate);font-size:1rem}
+footer a{display:inline-block;padding:10px 0;font-weight:600}
+@media(max-width:760px){main{padding:40px 0 72px}h2{margin-top:64px}}
+@media(max-width:400px){.logo{gap:8px;font-size:1.2rem}.logo-mark{width:30px;height:30px}header .wrap{gap:8px}.back{padding:0 12px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="./" translate="no"><img class="logo-mark" src="favicon.svg" alt="" width="34" height="34"><span class="logo-text">az<span>3D</span>tisk</span></a>
+    <a class="back" id="back" href="./"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Zpět</a>
+    <button type="button" id="theme-btn" class="theme-btn" aria-label="Přepnout na tmavý režim" title="Přepnout na tmavý režim">
+      <!-- one icon that morphs: the disc shrinks into the sun's core with rays, or grows and a sliding cut turns it into the moon -->
+      <svg class="theme-ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <mask id="moon-cut"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="31" cy="1" r="7.5" fill="#000"/></mask>
+        <circle class="core" cx="12" cy="12" r="8" fill="currentColor" mask="url(#moon-cut)"/>
+        <path class="rays" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="obsah" tabindex="-1">
+  <div class="wrap">
+    <h1>Podmínky zakázky a&nbsp;ochrana osobních údajů</h1>
+    <p class="lead">Krátce a&nbsp;česky: jak zakázka vzniká, co když je s&nbsp;dílem něco špatně a&nbsp;co dělám s&nbsp;vašimi údaji.</p>
+
+    <h2 id="podminky">Podmínky zakázky</h2>
+
+    <h3>Kdo vám díl vyrobí</h3>
+    <p>Pod názvem az3Dtisk tisknu a&nbsp;modeluji na zakázku. Napsat mi můžete na <a href="mailto:az3dtisk@gmail.com">az3dtisk@gmail.com</a>.</p>
+
+    <h3>Od poptávky k&nbsp;objednávce</h3>
+    <p>Poptávka je nezávazná a&nbsp;nic nestojí. Pošlu vám na ni nabídku, ve které najdete cenu dílu, cenu dopravy, materiál, barvu, přibližný termín a&nbsp;způsob platby. Smlouva mezi námi vznikne, až když nabídku e-mailem potvrdíte. Teprve potom začnu modelovat nebo tisknout.</p>
+
+    <h3>Váš model a&nbsp;autorská práva</h3>
+    <p>Když pošlete odkaz nebo vlastní soubor, ověřte si, že ho smíte nechat vytisknout. U&nbsp;modelů z&nbsp;MakerWorld nebo Printables to určuje licence uvedená u&nbsp;modelu. Zakázku, která by porušovala něčí práva, odmítnu.</p>
+
+    <h3>Jak vytištěný díl vypadá</h3>
+    <p>3D tisk skládá díl z&nbsp;vrstev, takže na povrchu mohou být jemně vidět. Na místech, kde byly podpěry, mohou zůstat drobné stopy. K&nbsp;tisku to patří a&nbsp;není to vada. Pokud u&nbsp;dílu záleží na přesném rozměru nebo na vzhledu některé strany, napište mi to do poptávky.</p>
+
+    <h3 id="vraceni">Odstoupení od smlouvy a&nbsp;vrácení peněz</h3>
+    <p>Díly vyrábím podle vašeho zadání. U&nbsp;zboží vyrobeného podle požadavků spotřebitele nebo přizpůsobeného jeho osobním potřebám nejde odstoupit od smlouvy do 14&nbsp;dnů bez udání důvodu (§&nbsp;1837 písm.&nbsp;d) občanského zákoníku). Právo reklamovat vadný díl vám ale zůstává.</p>
+
+    <h3 id="reklamace">Reklamace</h3>
+    <p>Když má díl vadu nebo neodpovídá tomu, na čem jsme se domluvili, napište mi na <a href="mailto:az3dtisk@gmail.com">az3dtisk@gmail.com</a>. Popište, co je špatně, a&nbsp;pokud můžete, přiložte fotku.</p>
+    <ul>
+      <li>Jako spotřebitel můžete vadu vytknout do dvou let od převzetí dílu.</li>
+      <li>Můžete chtít opravu nebo nový kus. Když to nejde nebo to neudělám včas, máte právo na slevu nebo, pokud nejde o&nbsp;nevýznamnou vadu, na odstoupení od smlouvy a&nbsp;vrácení peněz.</li>
+      <li>Přijetí reklamace vám potvrdím a&nbsp;vyřídím ji nejpozději do 30&nbsp;dnů, pokud se nedomluvíme na delší době.</li>
+    </ul>
+
+    <h3>Když se nedohodneme</h3>
+    <p>Spotřebitel se může obrátit na Českou obchodní inspekci, která řeší spotřebitelské spory mimosoudně. Návrh podáte na <a href="https://coi.gov.cz/mimosoudni-reseni-spotrebitelskych-sporu-adr/" target="_blank" rel="noopener">coi.gov.cz</a> (otevře se v&nbsp;novém okně). Česká obchodní inspekce také dohlíží na dodržování zákona o&nbsp;ochraně spotřebitele.</p>
+
+    <h2 id="soukromi">Ochrana osobních údajů</h2>
+
+    <h3>Kdo údaje zpracovává</h3>
+    <p>Správcem vašich údajů jsem já, provozovatel az3Dtisk. Se vším kolem nich pište na <a href="mailto:az3dtisk@gmail.com">az3dtisk@gmail.com</a>.</p>
+
+    <h3>Jaké údaje a&nbsp;proč</h3>
+    <ul>
+      <li><b>Poptávka:</b> e-mail, jméno, popis zakázky a&nbsp;to, co mi sami pošlete (odkaz, soubor, výkres nebo fotku). Potřebuji je, abych vám připravil nabídku a&nbsp;domluvil se s&nbsp;vámi. Právním důvodem je jednání o&nbsp;smlouvě, proto po vás nechci souhlas.</li>
+      <li><b>Objednávka:</b> navíc adresa a&nbsp;kontakt pro doručení a&nbsp;údaje o&nbsp;platbě. Potřebuji je ke splnění smlouvy a&nbsp;kvůli účetnictví a&nbsp;daním.</li>
+    </ul>
+    <p>Údaje mi dávat nemusíte, bez nich ale nabídku nepřipravím. Neprodávám je a&nbsp;neposílám vám reklamu.</p>
+
+    <h3>Jak dlouho je mám</h3>
+    <p>Údaje z&nbsp;poptávky, ze které nic nebylo, smažu, jakmile je k&nbsp;jejímu vyřízení nepotřebuji. Údaje k&nbsp;zakázkám uchovávám po dobu, kdy můžete díl reklamovat, a&nbsp;doklady tak dlouho, jak ukládají daňové a&nbsp;účetní předpisy.</p>
+
+    <h3>Kdo se k&nbsp;nim dostane</h3>
+    <ul>
+      <li><b>Google</b> provozuje formuláře a&nbsp;e-mail, přes které mi píšete. Víc v&nbsp;<a href="https://policies.google.com/privacy?hl=cs" target="_blank" rel="noopener">zásadách Googlu</a> (otevřou se v&nbsp;novém okně).</li>
+      <li><b>GitHub</b> provozuje server, na kterém tenhle web běží, a&nbsp;kvůli bezpečnosti zaznamenává IP adresy návštěvníků. Víc v&nbsp;<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">zásadách GitHubu</a> (otevřou se v&nbsp;novém okně, anglicky).</li>
+      <li><b>Dopravce</b> dostane jen to, co potřebuje k&nbsp;doručení zásilky.</li>
+    </ul>
+    <p>Google a&nbsp;GitHub mohou údaje zpracovávat i&nbsp;mimo Evropskou unii, hlavně v&nbsp;USA. Jak je při tom chrání, popisují ve svých zásadách.</p>
+
+    <h3 id="cookies">Cookies</h3>
+    <p>Tenhle web sám žádné cookies neukládá, neměří návštěvnost a&nbsp;nezobrazuje reklamu. Proto tu není ani cookie lišta. Ve vašem prohlížeči si jen zapamatuje, jestli jste si přepnuli světlý nebo tmavý režim. Když otevřete formulář, načte se od Googlu a&nbsp;ten může uložit vlastní cookies. Pokud to nechcete, napište mi e-mail.</p>
+
+    <h3>Vaše práva</h3>
+    <p>Můžete chtít informaci, jaké údaje o&nbsp;vás mám, jejich kopii, opravu, výmaz, omezení zpracování nebo přenos jinam. Stačí napsat e-mail. Když si budete myslet, že s&nbsp;údaji nezacházím správně, můžete si stěžovat u&nbsp;<a href="https://uoou.gov.cz/" target="_blank" rel="noopener">Úřadu pro ochranu osobních údajů</a> (otevře se v&nbsp;novém okně).</p>
+
+    <p class="date">Platí od 1.&nbsp;ledna 2027.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="./">Zpět na az3Dtisk</a></p>
+  </div>
+</footer>
+
+<script>
+// back: visitors who came from the main page return to the exact spot they clicked; anyone else just goes to the main page
+(()=>{
+  const start=history.length,main=new URL('./',location.href).href;
+  const fromMain=document.referrer.split(/[?#]/)[0].replace(/index\.html$/,'')===main;
+  document.getElementById('back').addEventListener('click',e=>{
+    if(!fromMain||start<2||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();history.go(start-history.length-1); // also steps over jumps made inside this page
+  });
+})();
+// theme switch, same behaviour and storage key as the main page
+(()=>{
+  const root=document.documentElement,tb=document.getElementById('theme-btn'),meta=document.querySelector('meta[name=theme-color]');
+  const sync=()=>{const light=root.dataset.theme==='light',label=light?'Přepnout na tmavý režim':'Přepnout na světlý režim';tb.setAttribute('aria-label',label);tb.title=label;meta.content=light?'#ffffff':'#2a2e33'};
+  tb.onclick=()=>{const light=root.dataset.theme!=='light';if(light)root.dataset.theme='light';else delete root.dataset.theme;try{localStorage.setItem('az3d-theme',light?'light':'dark')}catch(e){}sync()};
+  sync();
+})();
+</script>
+</body>
+</html>

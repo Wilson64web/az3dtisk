@@ -283,6 +283,7 @@ details p{color:var(--slate);padding:0 0 24px;max-width:66ch}
 .form-open svg{transition:transform .25s}
 .form-open[aria-expanded=true] svg{transform:rotate(180deg)}
 /* unfolds by growing its one row; hidden while closed so the keyboard skips it */
+.form-note{margin-top:16px;max-width:72ch;color:var(--slate);font-size:.875rem;line-height:1.5}
 .form-embed{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s cubic-bezier(.22,1,.36,1),visibility .35s}
 .form-embed.open{grid-template-rows:1fr;visibility:visible}
 /* Google's form is always light, so its frame is white in both themes */
@@ -327,7 +328,12 @@ footer a:hover{text-decoration-color:var(--accent)}
 .social svg{width:40px;height:40px;padding:8px;border:1px solid var(--rule);border-radius:50%;background:var(--paper);flex:none}
 @media(hover:hover){.social a:hover svg{border-color:var(--accent);color:var(--accent)}}
 .mail{display:inline-block;padding:8px 0;font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:800;font-variation-settings:"wdth" 115;overflow-wrap:anywhere}
-.copy{margin-top:56px;padding-top:24px;border-top:1px solid var(--rule);color:var(--slate);font-size:.95rem}
+footer .legal{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:.875rem}
+footer .legal a{padding:10px 0;color:var(--slate);text-decoration:none}
+/* links to the terms page stay quiet: text colour, thin underline, red only on hover */
+.form-note a,#dotazy details a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+@media(hover:hover){.form-note a:hover,#dotazy details a:hover,footer .legal a:hover{color:var(--accent);text-decoration:underline}}
+.copy{margin-top:8px;color:var(--slate);font-size:.95rem}
 @media(max-width:760px){.foot{grid-template-columns:1fr}}
 
 /* motion: only when JS added .anim (motion allowed), so content never stays hidden */
@@ -665,6 +671,7 @@ header.scrolled{box-shadow:var(--hdr-shadow)}
       <details><summary>Tisknete i vícebarevně?</summary><p>Ne, každý díl tisknu v jedné barvě. Barvu si však můžete vybrat.</p></details>
       <details><summary>Je poptávka závazná?</summary><p>Ne. Nejdřív dostanete cenovou nabídku a tisknout začnu až po vašem souhlasu.</p></details>
       <details><summary>Jak dlouho to trvá?</summary><p>Záleží na velikosti a počtu dílů. Hotový díl máte obvykle doma během pár dnů, přibližný termín vám řeknu v nabídce.</p></details>
+      <details><summary>Můžu díl vrátit nebo reklamovat?</summary><p>Díl s vadou reklamovat můžete, stačí mi napsat e-mail. Díl vyrobený na míru ale nejde vrátit jen proto, že jste si to rozmysleli. Podrobnosti jsou v <a href="podminky.html#vraceni">podmínkách zakázky</a>.</p></details>
     </div>
   </div>
 </section>
@@ -737,6 +744,7 @@ header.scrolled{box-shadow:var(--hdr-shadow)}
         <div class="form-embed" id="ramec-modelovani"><div class="form-frame" data-title="Poptávka 3D modelování"><p>Formulář se načítá…</p></div></div>
       </div>
     </div>
+    <p class="form-note">Údaje použiju jen k vyřízení vaší poptávky. Formulář běží u Googlu a načte se, až když ho otevřete. Víc najdete v <a href="podminky.html#soukromi">ochraně osobních údajů</a>.</p>
   </div>
 </section>
 
@@ -768,6 +776,10 @@ header.scrolled{box-shadow:var(--hdr-shadow)}
         </ul>
       </div>
     </div>
+    <ul class="legal">
+      <li><a href="podminky.html">Podmínky zakázky</a></li>
+      <li><a href="podminky.html#soukromi">Ochrana osobních údajů</a></li>
+    </ul>
     <p class="copy">© <span id="y">2025</span> <span translate="no">az3Dtisk</span>. Všechna práva vyhrazena.</p>
   </div>
 </footer>
@@ -870,6 +882,14 @@ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.
 document.querySelectorAll('main section, footer').forEach(s=>spy.observe(s));
 
 document.getElementById('y').textContent=new Date().getFullYear();
+
+// a question left through its link is open again when the visitor comes back
+(()=>{
+  const link=document.querySelector('#dotazy a[href^="podminky"]'),item=link.closest('details');
+  if(history.state?.faq)item.open=true;
+  link.addEventListener('click',()=>history.replaceState({faq:true},''));
+  item.addEventListener('toggle',()=>{if(!item.open&&history.state?.faq)history.replaceState(null,'')});
+})();
 
 // header shadow once the page scrolls
 const hdr=document.querySelector('header');
